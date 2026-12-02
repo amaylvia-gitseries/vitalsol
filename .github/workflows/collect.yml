@@ -1,0 +1,36 @@
+name: collect
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: collect
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore database
+        run: |
+          git fetch --depth=1 origin data
+          git checkout FETCH_HEAD -- survival.db
+      - run: pip install requests
+      - name: Collect and follow
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          python collect.py
+          python follow.py
+      - name: Save database
+        if: always()
+        run: |
+          git config user.name "collector"
+          git config user.email "collector@users.noreply.github.com"
+          git checkout --orphan data-new
+          git rm -rf --cached . -q
+          git add -f survival.db
+          git commit -q -m "snapshot $(date -u +%FT%TZ)"
+          git push -f origin HEAD:data
