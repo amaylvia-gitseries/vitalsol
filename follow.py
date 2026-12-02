@@ -67,7 +67,7 @@ def main():
     existing = set(con.execute("SELECT token_address, checkpoint FROM snapshots"))
     launches = con.execute(
         "SELECT token_address, MIN(created_at) FROM launches "
-        "WHERE seen_age_min <= 5 GROUP BY token_address").fetchall()
+        "WHERE seen_age_min <= 12 GROUP BY token_address").fetchall()
     for cp, m in CHECKPOINTS.items():
         due = [(a, c) for a, c in launches
                if m <= (now - parse_ts(c)).total_seconds() / 60 <= m * 1.5

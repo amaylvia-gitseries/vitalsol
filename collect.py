@@ -4,7 +4,7 @@ from cg import get
 
 DB = "survival.db"
 # pages per run, 20 pools per page
-LAUNCHPADS = {"pump-fun": 1, "meteora-dbc": 1, "raydium-launchlab": 1}
+LAUNCHPADS = {"pump-fun": 3, "meteora-dbc": 1, "raydium-launchlab": 1}
 
 def parse_ts(ts):
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
