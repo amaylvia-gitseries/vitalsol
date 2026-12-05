@@ -1,6 +1,6 @@
 import sqlite3
 from datetime import datetime, timezone
-from cg import get
+from cg import safe_get as get
 
 DB = "survival.db"
 # pages per run, 20 pools per page

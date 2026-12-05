@@ -1,6 +1,7 @@
 import os, sys, time, requests
 
 BASE = "https://pro-api.coingecko.com/api/v3"
+RETRY = {408, 425, 429, 500, 502, 503, 504}
 
 def _load_key():
     key = os.environ.get("COINGECKO_API_KEY")
@@ -15,11 +16,27 @@ def _load_key():
 HEADERS = {"x-cg-pro-api-key": _load_key(), "accept": "application/json"}
 
 def get(path, **params):
+    last = None
     for attempt in range(5):
-        r = requests.get(BASE + path, headers=HEADERS, params=params, timeout=30)
-        if r.status_code == 429 or r.status_code >= 500:
+        try:
+            r = requests.get(BASE + path, headers=HEADERS, params=params, timeout=30)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = e
+            time.sleep(2 ** attempt)
+            continue
+        if r.status_code in RETRY:
+            last = r
             time.sleep(2 ** attempt)
             continue
         r.raise_for_status()
         return r.json()
-    r.raise_for_status()
+    if isinstance(last, requests.Response):
+        last.raise_for_status()
+    raise last
+
+def safe_get(path, **params):
+    try:
+        return get(path, **params)
+    except Exception as e:
+        print("WARN: request failed:", type(e).__name__, str(e)[:100])
+        return {}
