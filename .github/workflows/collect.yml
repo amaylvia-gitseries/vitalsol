@@ -26,6 +26,7 @@ jobs:
           python follow.py
           python analyze2.py || true
           python stamp.py || true
+          python stamp.py || true
       - name: Save database
         if: always()
         run: |
