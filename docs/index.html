@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitalsol: how long does a Solana launch live?</title>
+<meta name="description" content="A survival report for Solana token launches on Pump.fun, Meteora DBC and Raydium LaunchLab, built on CoinGecko onchain data.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitalsol">
+<meta property="og:title" content="Vitalsol: how long does a Solana launch live?">
+<meta property="og:description" content="A survival report for Solana token launches on Pump.fun, Meteora DBC and Raydium LaunchLab, built on CoinGecko onchain data.">
+<meta property="og:url" content="https://amaylvia-gitseries.github.io/vitalsol/">
+<meta property="og:image" content="https://amaylvia-gitseries.github.io/vitalsol/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
+<nav aria-label="Main">
+<a href="index.html" aria-current="page">Overview</a>
+<a href="launchpads.html">Launchpads</a>
+<a href="method.html">Method</a>
+<a href="data.html">Data</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<noscript><div class="wrap"><p>The charts and tables on this site are drawn with JavaScript. Please turn it on to see the numbers.</p></div></noscript>
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<h1>How long does a Solana launch live?</h1>
+<p class="lede">Vitalsol follows new tokens on Pump.fun, Meteora DBC and Raydium LaunchLab from their first minutes and records when each one last traded. <strong><span data-bind="total">11,522</span> launches</strong> followed so far.</p>
+</div>
+<figure class="hero-figure">
+<span class="value" id="hero-value">2.8<span class="unit">min</span></span>
+<figcaption data-bind="hero-label">Median lifespan of a Pump.fun launch. Half of them make their last trade within this long of being created.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="section-head">
+<h2>Share of launches still trading</h2>
+<p>Out of every 100 launches, how many made a trade at least this long after being created.</p>
+</div>
+<ul class="legend" id="legend" aria-label="Launchpads"></ul>
+<div class="chart" id="chart"></div>
+<p class="chart-note">Time since launch runs left to right on a log scale, so the first hour gets room. Only launches caught within 12 minutes of creation are counted. <span data-bind="updated"></span> Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>
+<details class="table-view">
+<summary>View the chart as a table</summary>
+<div class="table-scroll" id="chart-table"></div>
+</details>
+</div>
+</section>
+
+<section class="section tint">
+<div class="wrap">
+<div class="section-head">
+<h2>Launchpad by launchpad</h2>
+<p>The same four measurements for each launchpad. Details and a chart for each are on the launchpads page.</p>
+</div>
+<div class="columns" id="findings"></div>
+<div class="side-note prose">
+<p><strong>Checked on Solana.</strong> We also read each token's mint and freeze authority from the chain itself. Of 9,733 tokens checked, none still had either one active. <a href="method.html#solana">How we checked</a></p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap next-grid">
+<div>
+<h2>How it is measured</h2>
+<p>Launches are caught at birth and followed forward, so the ones that die in the first minute are in the count.</p>
+<a class="link-strong" href="method.html">Read the method</a>
+</div>
+<div>
+<h2>The numbers</h2>
+<p>Every figure on this site comes from one small file. Read it as a table, or download it.</p>
+<a class="link-strong" href="data.html">Open the data page</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
+<p>A survival report for Solana token launches.</p>
+</div>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="launchpads.html">Launchpads</a></li>
+<li><a href="method.html">Method</a></li>
+<li><a href="data.html">Data</a></li>
+</ul>
+</div>
+<div>
+<h2>Credits</h2>
+<p><a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>
+<p><a href="https://github.com/amaylvia-gitseries/vitalsol">Source code on GitHub</a></p>
+<p class="small legal">Built for the CoinGecko API and Superteam Long Tail hackathon on Solana. It describes how long launches traded and is not financial advice.</p>
+</div>
+</div>
+</footer>
+<script src="assets/snapshot.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data - Vitalsol</title>
+<meta name="description" content="Download the Vitalsol numbers: survival of Solana token launches by launchpad, as CSV or JSON.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitalsol">
+<meta property="og:title" content="Data - Vitalsol">
+<meta property="og:description" content="Download the Vitalsol numbers: survival of Solana token launches by launchpad, as CSV or JSON.">
+<meta property="og:url" content="https://amaylvia-gitseries.github.io/vitalsol/data.html">
+<meta property="og:image" content="https://amaylvia-gitseries.github.io/vitalsol/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="data">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
+<nav aria-label="Main">
+<a href="index.html">Overview</a>
+<a href="launchpads.html">Launchpads</a>
+<a href="method.html">Method</a>
+<a href="data.html" aria-current="page">Data</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="page-head">
+<div class="wrap">
+<h1>Data</h1>
+<p class="lede">Every number on this site comes from one small file that the collector rewrites after each run. Read it below or take it with you.</p>
+</div>
+</div>
+<noscript><div class="wrap"><p>The charts and tables on this site are drawn with JavaScript. Please turn it on to see the numbers.</p></div></noscript>
+<section class="section">
+<div class="wrap">
+<p class="status" id="status" data-state="loading" role="status"><span data-bind="updated">Loading the latest numbers.</span></p>
+<div class="table-scroll" id="data-table" tabindex="0" role="region" aria-label="Survival numbers by launchpad, scrolls sideways on small screens"></div>
+<div class="btn-row">
+<a class="btn" id="csv" href="#" download="vitalsol-launchpad-survival.csv">Download CSV</a>
+<a class="btn secondary" href="https://raw.githubusercontent.com/amaylvia-gitseries/vitalsol/data/report.json">Open the JSON</a>
+</div>
+</div>
+</section>
+
+<section class="section tint">
+<div class="wrap">
+<div class="section-head"><h2>Using the file</h2></div>
+<div class="prose">
+<p>The live file sits on the <code>data</code> branch of the repository and is rewritten every ten minutes or so:</p>
+<pre><code>https://raw.githubusercontent.com/amaylvia-gitseries/vitalsol/data/report.json</code></pre>
+<p>It holds one object per launchpad, keyed by <code>pump-fun</code>, <code>meteora-dbc</code> and <code>raydium-launchlab</code>:</p>
+</div>
+<dl class="fields">
+<div><dt><code>n</code></dt><dd>Launches in the count: caught within 12 minutes of creation and returned by CoinGecko at the 24-hour checkpoint.</dd></div>
+<div><dt><code>survival_pct</code></dt><dd>Share of launches still trading, keyed by minutes since launch. A value of 60 at <code>"60"</code> means 60% of launches made a trade at least an hour after creation.</dd></div>
+<div><dt><code>median_lifespan_min</code></dt><dd>Median minutes from creation to last trade.</dd></div>
+<div><dt><code>vol24_ge_1k_pct</code>, <code>vol24_ge_10k_pct</code></dt><dd>Share of launches with 24-hour volume of at least $1,000 and $10,000.</dd></div>
+<div><dt><code>graduated_pct</code></dt><dd>Share of launches CoinGecko marks as having completed their bonding curve.</dd></div>
+<div><dt><code>generated_at</code></dt><dd>When the file was written, in UTC. It sits at the top level beside the launchpads.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap"><div class="prose">
+<h2 style="margin-bottom:1rem">Credit</h2>
+<p class="attrib"><a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>
+<p>Launch and trade data comes from CoinGecko's onchain API. Mint and freeze authority were read from Solana. The method page explains how the two are combined.</p>
+</div></div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
+<p>A survival report for Solana token launches.</p>
+</div>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="launchpads.html">Launchpads</a></li>
+<li><a href="method.html">Method</a></li>
+<li><a href="data.html">Data</a></li>
+</ul>
+</div>
+<div>
+<h2>Credits</h2>
+<p><a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>
+<p><a href="https://github.com/amaylvia-gitseries/vitalsol">Source code on GitHub</a></p>
+<p class="small legal">Built for the CoinGecko API and Superteam Long Tail hackathon on Solana. It describes how long launches traded and is not financial advice.</p>
+</div>
+</div>
+</footer>
+<script src="assets/snapshot.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method - Vitalsol</title>
+<meta name="description" content="How Vitalsol catches Solana token launches at birth, follows them forward, and measures how long they trade.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitalsol">
+<meta property="og:title" content="Method - Vitalsol">
+<meta property="og:description" content="How Vitalsol catches Solana token launches at birth, follows them forward, and measures how long they trade.">
+<meta property="og:url" content="https://amaylvia-gitseries.github.io/vitalsol/method.html">
+<meta property="og:image" content="https://amaylvia-gitseries.github.io/vitalsol/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-page="method">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
+<nav aria-label="Main">
+<a href="index.html">Overview</a>
+<a href="launchpads.html">Launchpads</a>
+<a href="method.html" aria-current="page">Method</a>
+<a href="data.html">Data</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="page-head">
+<div class="wrap">
+<h1>Method</h1>
+<p class="lede">What we count, how we count it, and where the numbers are weaker than they look.</p>
+</div>
+</div>
+<div class="section">
+<div class="wrap method-grid">
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#scope">What we track</a></li>
+<li><a href="#cohort">Catching launches at birth</a></li>
+<li><a href="#follow">Following them</a></li>
+<li><a href="#terms">Terms</a></li>
+<li><a href="#solana">Checked on Solana</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul>
+</nav>
+<div class="method-body">
+
+<section id="scope" class="prose">
+<h2>What we track</h2>
+<p>Vitalsol looks at tokens launched on three Solana launchpads: Pump.fun, Meteora DBC and Raydium LaunchLab. A launch means one token, however many pools it ends up in.</p>
+<p>The question is simple: after a token launches, how long does it keep trading?</p>
+</section>
+
+<section id="cohort" class="prose">
+<h2>Catching launches at birth</h2>
+<p>About every ten minutes we ask CoinGecko's onchain API for the newest pools on each launchpad. Any token we have not seen before is saved with its first numbers.</p>
+<p>A launch joins the count only if we first saw it within 12 minutes of its creation. This is the point of the project. If you start from tokens that already exist, you only meet the ones that lasted, and every launchpad looks healthier than it is. Starting at birth means the tokens that died in their first minute are counted too.</p>
+</section>
+
+<section id="follow">
+<div class="prose">
+<h2>Following them</h2>
+<p>At set checkpoints we ask CoinGecko about each token again and keep what it returns, including the time of its last trade.</p>
+</div>
+<ol class="flow">
+<li><strong>Created</strong><span>The token appears on its launchpad.</span></li>
+<li><strong>Caught</strong><span>First seen within 12 minutes. Opening numbers saved.</span></li>
+<li><strong>1 hour</strong><span>First follow-up.</span></li>
+<li><strong>6 hours</strong><span>Second follow-up.</span></li>
+<li><strong>24 hours</strong><span>Last trade time and 24-hour volume read.</span></li>
+<li><strong>72 hours</strong><span>Third day.</span></li>
+<li><strong>7 days</strong><span>Final checkpoint.</span></li>
+</ol>
+<div class="prose">
+<p>The curves on this site read the latest checkpoint available, currently the <span data-bind="latest-checkpoint">24-hour</span> one. Each checkpoint is taken as soon after its mark as the next ten-minute pass allows. Longer checkpoints are recorded as they mature and extend the curves once their cohorts are complete.</p>
+</div>
+</section>
+
+<section id="terms">
+<div class="prose"><h2>Terms</h2></div>
+<dl class="terms">
+<div><dt>Lifespan</dt><dd>The time from a token's creation to its last recorded trade. A launch that never trades again after creation has a lifespan of zero.</dd></div>
+<div><dt>Still trading after a given time</dt><dd>A launch counts as still trading after one hour if its last trade came at least an hour after creation. The curves show the share of launches for which that is true.</dd></div>
+<div><dt>Median lifespan</dt><dd>The lifespan that half of launches fall short of.</dd></div>
+<div><dt>24-hour volume of $1,000 or $10,000</dt><dd>The share of launches whose trading volume over the 24 hours before the 24-hour checkpoint reached that amount. It is a rough measure of whether anyone showed up.</dd></div>
+<div><dt>Completed curve</dt><dd>The share of launches that CoinGecko marks as having completed their bonding curve.</dd></div>
+</dl>
+<div class="prose" style="margin-top:1.5rem">
+<p>We do not use price, market cap or liquidity. A token nobody trades keeps its starting curve price, so those numbers can make a dead launch look alive.</p>
+</div>
+</section>
+
+<section id="solana" class="prose">
+<h2>Checked on Solana</h2>
+<p>For tokens in our 24-hour, 72-hour and 7-day checkpoints we read the token's mint account from a Solana RPC node (<code>getMultipleAccounts</code>) and check whether a mint authority or freeze authority is still set.</p>
+<p>When we checked, none of the 9,733 tokens had either one active: 7,884 from Pump.fun, 1,522 from Meteora DBC and 327 from Raydium LaunchLab. Revoking an authority is permanent, so a token that did still show one would have had it since launch.</p>
+</section>
+
+<section id="limits" class="prose">
+<h2>Limits</h2>
+<ul>
+<li><strong>Pump.fun is a sample.</strong> New Pump.fun tokens appear faster than a ten-minute pass can read, so each pass takes a fixed number of the newest ones. We pick launches by when they were created, never by how they did afterwards, but we cannot see the ones we missed.</li>
+<li><strong>We rely on CoinGecko's view of trades.</strong> If a token only trades somewhere CoinGecko does not index, we will not see it.</li>
+<li><strong>Missing tokens are left out.</strong> If CoinGecko cannot return a token at a checkpoint, it is not counted at that checkpoint.</li>
+<li><strong>Completion is not comparable across launchpads.</strong> Meteora DBC lets each project set its own curve, and <span data-bind="meteora-grad">88.8%</span> of its launches are marked complete here against <span data-bind="pump-grad">2.0%</span> on Pump.fun. We report what CoinGecko says and do not rank launchpads on it.</li>
+<li><strong>The window is short.</strong> Collection began on 5 December 2026, so the sample covers a few days of launch activity and says nothing about other weeks or market conditions.</li>
+<li><strong>It describes, it does not advise.</strong> Vitalsol shows how long launches traded. It says nothing about which tokens to buy.</li>
+</ul>
+</section>
+
+<section id="sources" class="prose">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://docs.coingecko.com/">CoinGecko API</a>, onchain endpoints: new pool listings and token details, including launchpad details.</li>
+<li>Solana mainnet RPC: <code>getMultipleAccounts</code> for mint and freeze authority.</li>
+<li><a href="https://github.com/amaylvia-gitseries/vitalsol">Source code and the collection workflow</a> on GitHub.</li>
+</ul>
+<p>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>
+</section>
+
+</div>
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="wrap foot-grid">
+<div>
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
+<p>A survival report for Solana token launches.</p>
+</div>
+<div>
+<h2>Pages</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="launchpads.html">Launchpads</a></li>
+<li><a href="method.html">Method</a></li>
+<li><a href="data.html">Data</a></li>
+</ul>
+</div>
+<div>
+<h2>Credits</h2>
+<p><a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>
+<p><a href="https://github.com/amaylvia-gitseries/vitalsol">Source code on GitHub</a></p>
+<p class="small legal">Built for the CoinGecko API and Superteam Long Tail hackathon on Solana. It describes how long launches traded and is not financial advice.</p>
+</div>
+</div>
+</footer>
+<script src="assets/snapshot.js"></script>
+<script src="assets/chart.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
