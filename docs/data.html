@@ -23,9 +23,9 @@
 <div class="wrap bar">
 <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 9h7v6h6v6h7" fill="none" stroke="var(--page)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="21" r="2.6" fill="var(--s2)"/></svg><span>Vitalsol</span></a>
 <nav aria-label="Main">
-<a href="index.html">Overview</a>
+<a href="index.html">Check a launch</a>
 <a href="launchpads.html">Launchpads</a>
-<a href="method.html">Method</a>
+<a href="method.html">How it works</a>
 <a href="data.html" aria-current="page">Data</a>
 </nav>
 </div>
@@ -70,9 +70,21 @@
 
 <section class="section">
 <div class="wrap"><div class="prose">
+<h2 style="margin-bottom:1rem">Using it in a bot</h2>
+<p>The same numbers are public, so a trading bot can check the odds before it touches a new launch. This reads the chance that a Pump.fun launch still trading after 30 minutes is still trading after 3 hours:</p>
+<pre><code>const url = "https://raw.githubusercontent.com/amaylvia-gitseries/vitalsol/data/report.json";
+const report = await (await fetch(url)).json();
+const s = report["pump-fun"].survival_pct;   // keys are minutes since launch
+const odds = s["180"] / s["30"];             // about 0.66 means 66 in 100</code></pre>
+<p>In Python, <code>requests.get(url).json()["pump-fun"]["survival_pct"]["180"]</code> reads the same value.</p>
+</div></div>
+</section>
+
+<section class="section tint">
+<div class="wrap"><div class="prose">
 <h2 style="margin-bottom:1rem">Credit</h2>
 <p class="attrib"><a href="https://www.coingecko.com/en/api">Data by CoinGecko API</a></p>
-<p>Launch and trade data comes from CoinGecko's onchain API. Mint and freeze authority were read from Solana. The method page explains how the two are combined.</p>
+<p>Launch and trade data comes from CoinGecko's onchain API. Mint and freeze authority were read from Solana. The How it works page explains how the two are combined.</p>
 </div></div>
 </section>
 </main>
@@ -86,9 +98,9 @@
 <div>
 <h2>Pages</h2>
 <ul>
-<li><a href="index.html">Overview</a></li>
+<li><a href="index.html">Check a launch</a></li>
 <li><a href="launchpads.html">Launchpads</a></li>
-<li><a href="method.html">Method</a></li>
+<li><a href="method.html">How it works</a></li>
 <li><a href="data.html">Data</a></li>
 </ul>
 </div>

@@ -1,3 +1,5 @@
 .env
 *.db
 sample_*.json
+__pycache__/
+summary*.json
