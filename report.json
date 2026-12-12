@@ -1,0 +1,51 @@
+{
+ "meteora-dbc": {
+  "n": 10440,
+  "survival_pct": {
+   "5": 73.6,
+   "30": 47.5,
+   "60": 28.7,
+   "180": 10.9,
+   "360": 6.9,
+   "720": 4.1,
+   "1380": 1.0
+  },
+  "median_lifespan_min": 26.1,
+  "vol24_ge_1k_pct": 76.9,
+  "vol24_ge_10k_pct": 44.3,
+  "graduated_pct": 84.1
+ },
+ "pump-fun": {
+  "n": 47392,
+  "survival_pct": {
+   "5": 41.3,
+   "30": 25.5,
+   "60": 21.4,
+   "180": 16.9,
+   "360": 13.9,
+   "720": 9.0,
+   "1380": 2.8
+  },
+  "median_lifespan_min": 2.2,
+  "vol24_ge_1k_pct": 23.5,
+  "vol24_ge_10k_pct": 4.0,
+  "graduated_pct": 1.7
+ },
+ "raydium-launchlab": {
+  "n": 2393,
+  "survival_pct": {
+   "5": 48.0,
+   "30": 29.2,
+   "60": 25.7,
+   "180": 19.8,
+   "360": 16.0,
+   "720": 11.0,
+   "1380": 3.4
+  },
+  "median_lifespan_min": 4.2,
+  "vol24_ge_1k_pct": 36.3,
+  "vol24_ge_10k_pct": 4.6,
+  "graduated_pct": 1.3
+ },
+ "generated_at": "2026-12-12T10:41:12Z"
+}
